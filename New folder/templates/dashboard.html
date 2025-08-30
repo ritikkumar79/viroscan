@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>User Dashboard - ViroScan</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  
+  <style>
+    /* Dashboard specific styles */
+    .dashboard-container {
+      background-color: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(0, 179, 255, 0.2);
+      border-radius: 5px;
+      overflow: hidden;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    
+    .dashboard-header {
+      background-color: rgba(0, 0, 0, 0.3);
+      padding: 20px;
+      border-bottom: 1px solid rgba(0, 179, 255, 0.2);
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .dashboard-header h4 {
+      margin: 0;
+      color: var(--primary);
+    }
+    
+    .dashboard-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .stat-card {
+      background-color: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(0, 179, 255, 0.2);
+      border-radius: 5px;
+      padding: 20px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+    
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+    
+    .stat-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      color: var(--primary);
+    }
+    
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--light);
+    }
+    
+    .stat-label {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+    }
+    
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--light);
+      font-weight: 600;
+      margin-right: 10px;
+    }
+    
+    .user-dropdown {
+      position: relative;
+      cursor: pointer;
+    }
+    
+    .user-dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background-color: rgba(0, 0, 0, 0.8);
+      border: 1px solid rgba(0, 179, 255, 0.2);
+      border-radius: 5px;
+      min-width: 200px;
+      z-index: 10;
+      display: none;
+    }
+    
+    .user-dropdown:hover .user-dropdown-content {
+      display: block;
+      animation: fadeIn 0.3s;
+    }
+    
+    .user-dropdown-item {
+      padding: 12px 15px;
+      color: var(--light);
+      display: flex;
+      align-items: center;
+      transition: all 0.2s ease;
+    }
+    
+    .user-dropdown-item:hover {
+      background-color: rgba(0, 179, 255, 0.1);
+    }
+    
+    .user-dropdown-item i {
+      margin-right: 10px;
+      color: var(--primary);
+      width: 20px;
+      text-align: center;
+    }
+    
+    .user-dropdown-divider {
+      height: 1px;
+      background-color: rgba(255, 255, 255, 0.1);
+      margin: 5px 0;
+    }
+    
+    .welcome-message {
+      background-color: rgba(0, 179, 255, 0.05);
+      border-left: 3px solid var(--primary);
+      padding: 15px;
+      margin-bottom: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .welcome-message::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 179, 255, 0.1), transparent);
+      transform: translateX(-100%);
+      animation: welcome-shine 3s infinite;
+    }
+    
+    @keyframes welcome-shine {
+      100% { transform: translateX(100%); }
+    }
+  </style>
+</head>
+
+<body class="cyber-theme">
+  <!-- Cyber Background Elements -->
+  <div class="cyber-grid"></div>
+  <div class="cyber-particles"></div>
+  <div class="cyber-binary-rain"></div>
+
+  <!-- Header -->
+  <header class="header_section">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg custom_nav-container">
+        <a class="navbar-brand" href="/">
+          <div class="logo-container">
+            <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="ViroScan Logo" class="logo" />
+            <div class="logo-glow"></div>
+          </div>
+          <span class="cyber-text">Viro<span class="text-accent">Scan</span></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item active">
+              <a class="nav-link" href="/">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#scan-section">Scan</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#scan-history">History</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+            <li class="nav-item">
+              <div class="user-dropdown d-flex align-items-center">
+                <div class="user-avatar">
+                  {{ current_user.name[0] }}
+                </div>
+                <span class="text-light">{{ current_user.name }}</span>
+                <i class="fas fa-chevron-down ml-2 text-primary"></i>
+                
+                <div class="user-dropdown-content">
+                  <a href="{{ url_for('dashboard') }}" class="user-dropdown-item">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                  </a>
+                  <a href="{{ url_for('profile') }}" class="user-dropdown-item">
+                    <i class="fas fa-user-circle"></i> My Profile
+                  </a>
+                  <a href="{{ url_for('settings') }}" class="user-dropdown-item">
+                    <i class="fas fa-cog"></i> Settings
+                  </a>
+                  <div class="user-dropdown-divider"></div>
+                  <a href="{{ url_for('logout') }}" class="user-dropdown-item">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                  </a>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container mt-5 anima
